@@ -689,7 +689,7 @@ func (d *Driver) findElementQuick(sel flow.Selector, timeoutMs int) (*core.Eleme
 // wrapper views that XCUITest can't classify as accessible but which clearly
 // contain visible content. Hidden-but-still-mounted screens (all descendants
 // invisible) are correctly excluded.
-func filterVisibleOrHostingVisible(candidates []*ParsedElement) []*ParsedElement {
+func filterVisibleOrHostingVisible(candidates []*ParsedElement) []*ParsedElement { //nolint:unused
 	out := candidates[:0]
 	for _, c := range candidates {
 		if c.Displayed || HasVisibleDescendant(c) {

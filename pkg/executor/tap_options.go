@@ -57,7 +57,7 @@ const (
 // settleAfterAction waits for the UI to settle after a UI-mutating action.
 // Matches Maestro's behavior of calling waitForAppToSettle() after every action.
 // Uses DeviceLab's native event-based settle when available, falls back to hierarchy comparison.
-func (fr *FlowRunner) settleAfterAction() {
+func (fr *FlowRunner) settleAfterAction() { //nolint:unused
 	// Check if driver supports native settle (DeviceLab)
 	if settler, ok := core.Unwrap(fr.driver).(interface {
 		WaitForSettle(timeoutMs, quietMs int) (bool, error)
@@ -76,7 +76,7 @@ func (fr *FlowRunner) settleAfterAction() {
 }
 
 // isTapAction returns true if the step is a tap that may trigger a screen transition.
-func isTapAction(step flow.Step) bool {
+func isTapAction(step flow.Step) bool { //nolint:unused
 	switch step.(type) {
 	case *flow.TapOnStep, *flow.DoubleTapOnStep, *flow.LongPressOnStep, *flow.TapOnPointStep:
 		return true
@@ -88,7 +88,7 @@ func isTapAction(step flow.Step) bool {
 // needsPreSettle returns true if the step needs the UI to be settled before executing.
 // These steps don't call findElement (which has implicit idle wait), so they need
 // explicit settle to avoid timing issues after screen transitions.
-func needsPreSettle(step flow.Step) bool {
+func needsPreSettle(step flow.Step) bool { //nolint:unused
 	switch step.(type) {
 	case *flow.InputTextStep, *flow.InputRandomStep, *flow.EraseTextStep:
 		return true
